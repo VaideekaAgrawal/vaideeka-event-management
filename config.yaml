@@ -1,0 +1,52 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: "30s"
+  write_timeout: "30s"
+  idle_timeout: "120s"
+  environment: "production"
+database:
+  host: "vaideeka-evently-15912.j77.aws-ap-south-1.cockroachlabs.cloud"
+  port: 26257
+  user: "admin_evently"
+  password: "buehwmWbs84ALSkVsDt-tg"
+  name: "defaultdb"
+  ssl_mode: "verify-full"
+  max_conns: 20
+  min_conns: 5
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+jwt:
+  secret: "evently-jwt-secret-key-change-in-production"
+  expiration: "24h"
+logging:
+  level: "info"
+  format: "json"
+  output: "stdout"
+rate_limit:
+  enabled: true
+  default_requests: 100
+  default_window: "1m"
+  booking_requests: 10
+  booking_window: "1m"
+email:
+  provider: "sendgrid"
+  api_key: ""
+  from: "noreply@evently.app"
+  settings:
+    template_id: "booking-confirmation"
+sms:
+  provider: "twilio"
+  api_key: ""
+  from: "+1234567890"
+  settings:
+    account_sid: ""
+worker:
+  concurrency: 10
+  queues:
+    critical: 6
+    default: 3
+    low: 1

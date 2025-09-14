@@ -1,0 +1,520 @@
+basePath: /api/v1
+definitions:
+  domain.Booking:
+    properties:
+      comment:
+        example: VIP seating preferred
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      currency:
+        example: INR
+        type: string
+      event:
+        $ref: '#/definitions/domain.Event'
+      event_id:
+        example: 660e8400-e29b-41d4-a716-446655440000
+        type: string
+      id:
+        example: 770e8400-e29b-41d4-a716-446655440000
+        type: string
+      idempotency_key:
+        example: booking-123-456
+        type: string
+      price_cents:
+        example: 5000
+        type: integer
+      qty:
+        example: 2
+        minimum: 1
+        type: integer
+      seat_bookings:
+        items:
+          $ref: '#/definitions/domain.SeatBooking'
+        type: array
+      status:
+        allOf:
+        - $ref: '#/definitions/domain.BookingStatus'
+        example: active
+      user:
+        $ref: '#/definitions/domain.User'
+      user_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+    required:
+    - qty
+    type: object
+  domain.BookingListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/domain.Booking'
+        type: array
+      page:
+        example: 1
+        type: integer
+      page_size:
+        example: 20
+        type: integer
+      total:
+        example: 100
+        type: integer
+      total_pages:
+        example: 5
+        type: integer
+    type: object
+  domain.BookingRequest:
+    properties:
+      comment:
+        example: VIP seating preferred
+        type: string
+      idempotency_key:
+        example: booking-123-456
+        type: string
+      qty:
+        example: 2
+        minimum: 1
+        type: integer
+      seat_ids:
+        example:
+        - 550e8400-e29b-41d4-a716-446655440000
+        items:
+          type: string
+        type: array
+    required:
+    - idempotency_key
+    - qty
+    type: object
+  domain.BookingStatus:
+    enum:
+    - active
+    - cancelled
+    - refunded
+    type: string
+    x-enum-varnames:
+    - BookingStatusActive
+    - BookingStatusCancelled
+    - BookingStatusRefunded
+  domain.Event:
+    properties:
+      address:
+        example: 123 Main St, City, State
+        type: string
+      capacity:
+        example: 500
+        minimum: 1
+        type: integer
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      end_time:
+        example: "2024-06-01T17:00:00Z"
+        type: string
+      id:
+        example: 660e8400-e29b-41d4-a716-446655440000
+        type: string
+      is_seated:
+        example: true
+        type: boolean
+      metadata:
+        additionalProperties: {}
+        type: object
+      name:
+        example: Tech Conference 2024
+        type: string
+      organizer_id:
+        example: 550e8400-e29b-41d4-a716-446655440002
+        type: string
+      seats:
+        items:
+          $ref: '#/definitions/domain.Seat'
+        type: array
+      seats_left:
+        example: 250
+        type: integer
+      start_time:
+        example: "2024-06-01T09:00:00Z"
+        type: string
+      tickets_sold:
+        example: 250
+        type: integer
+      venue:
+        example: Convention Center
+        type: string
+    required:
+    - capacity
+    - name
+    type: object
+  domain.EventListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/domain.Event'
+        type: array
+      page:
+        example: 1
+        type: integer
+      page_size:
+        example: 20
+        type: integer
+      total:
+        example: 100
+        type: integer
+      total_pages:
+        example: 5
+        type: integer
+    type: object
+  domain.Seat:
+    properties:
+      created_at:
+        type: string
+      event_id:
+        type: string
+      id:
+        type: string
+      row_label:
+        type: string
+      seat_label:
+        type: string
+      section:
+        type: string
+      status:
+        $ref: '#/definitions/domain.SeatStatus'
+    type: object
+  domain.SeatBooking:
+    properties:
+      booking_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      seat:
+        $ref: '#/definitions/domain.Seat'
+      seat_id:
+        type: string
+    type: object
+  domain.SeatStatus:
+    enum:
+    - available
+    - reserved
+    - sold
+    type: string
+    x-enum-varnames:
+    - SeatStatusAvailable
+    - SeatStatusReserved
+    - SeatStatusSold
+  domain.User:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      email:
+        example: user@example.com
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      metadata:
+        additionalProperties: {}
+        type: object
+      name:
+        example: John Doe
+        type: string
+      phone:
+        example: "+1234567890"
+        type: string
+    required:
+    - email
+    - name
+    type: object
+  handlers.HealthResponseSwagger:
+    properties:
+      service:
+        example: evently-api
+        type: string
+      status:
+        example: healthy
+        type: string
+      timestamp:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      version:
+        example: 1.0.0
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: Evently API Support
+    url: http://www.swagger.io/support
+  description: A comprehensive event booking and management system with high concurrency
+    handling, real-time analytics, and robust error handling.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Evently API
+  version: "1.0"
+paths:
+  /events:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of events with optional filtering
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter events from date (RFC3339 format)
+        in: query
+        name: from
+        type: string
+      - description: Filter events to date (RFC3339 format)
+        in: query
+        name: to
+        type: string
+      - description: Filter by seated events
+        in: query
+        name: is_seated
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.EventListResponse'
+      summary: List Events
+      tags:
+      - events
+  /events/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get event details by ID
+      parameters:
+      - description: Event ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Event'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get Event
+      tags:
+      - events
+  /events/{id}/book:
+    post:
+      consumes:
+      - application/json
+      description: Book tickets for an event with atomic transaction and concurrency
+        control
+      parameters:
+      - description: Event ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Booking request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/domain.BookingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/domain.Booking'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties: true
+            type: object
+        "429":
+          description: Too Many Requests
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create Booking
+      tags:
+      - bookings
+  /events/{id}/capacity:
+    get:
+      consumes:
+      - application/json
+      description: Get real-time capacity information for an event
+      parameters:
+      - description: Event ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get Event Capacity
+      tags:
+      - events
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Check the health status of the API service
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.HealthResponseSwagger'
+      summary: Health Check
+      tags:
+      - health
+  /live:
+    get:
+      consumes:
+      - application/json
+      description: Check if the service is alive
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Liveness Check
+      tags:
+      - health
+  /ready:
+    get:
+      consumes:
+      - application/json
+      description: Check if the service is ready to handle requests
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Readiness Check
+      tags:
+      - health
+  /users/{id}/bookings:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of user's booking history
+      parameters:
+      - description: User ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.BookingListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get User Bookings
+      tags:
+      - bookings
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: Event management operations
+  name: events
+- description: Booking management operations
+  name: bookings
+- description: User management operations
+  name: users
+- description: Waitlist management operations
+  name: waitlist
+- description: Analytics and reporting operations
+  name: analytics
+- description: Administrative operations
+  name: admin
+- description: Authentication operations
+  name: auth
+- description: Health check operations
+  name: health
